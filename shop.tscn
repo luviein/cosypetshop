@@ -1,0 +1,1190 @@
+[gd_scene format=3 uid="uid://cdas3nyxoq2j4"]
+
+[ext_resource type="Script" uid="uid://617fn68u5qak" path="res://pet_bed.gd" id="1_viryw"]
+[ext_resource type="Script" uid="uid://d3yvqiugw0hil" path="res://feed_button.gd" id="2_e7rdd"]
+[ext_resource type="PackedScene" path="res://starter_pet_bed.glb" id="3_starter_bed"]
+[ext_resource type="Script" path="res://checkout_payment.gd" id="4_checkout"]
+[ext_resource type="Script" path="res://daycare_desk.gd" id="5_daycare_desk"]
+[ext_resource type="Script" path="res://retail_shelf.gd" id="6_retail"]
+[ext_resource type="PackedScene" path="res://assets/retail/checkout_counter.glb" id="7_counter"]
+[ext_resource type="PackedScene" path="res://assets/retail/hand_scanner.glb" id="11_scanner"]
+[ext_resource type="Theme" path="res://assets/pastel_shop.tres" id="12_theme"]
+[ext_resource type="PackedScene" path="res://assets/characters/owner_blue.glb" id="13_owner_blue"]
+[ext_resource type="PackedScene" path="res://assets/characters/owner_lavender.glb" id="14_owner_lavender"]
+[ext_resource type="PackedScene" path="res://assets/characters/puppy_apricot.glb" id="16_puppy_apricot"]
+[ext_resource type="PackedScene" path="res://assets/characters/puppy_cocoa.glb" id="17_puppy_cocoa"]
+[ext_resource type="PackedScene" path="res://assets/retail/stock_crate.tscn" id="18_open_crate"]
+[ext_resource type="Script" path="res://shop_camera.gd" id="19_shop_camera"]
+[ext_resource type="PackedScene" path="res://assets/retail/product_preview.tscn" id="20_product_preview"]
+[ext_resource type="PackedScene" path="res://assets/retail/shelf_stock_tag.tscn" id="21_shelf_stock_tag"]
+[ext_resource type="PackedScene" path="res://assets/retail/shelf_price_pad.tscn" id="22_shelf_price_pad"]
+[ext_resource type="PackedScene" path="res://assets/retail/checkout_register.tscn" id="23_checkout_register"]
+[ext_resource type="Script" path="res://checkout_line.gd" id="23_checkout_line"]
+[ext_resource type="Shader" path="res://assets/interior/shop_floor.gdshader" id="24_floor"]
+[ext_resource type="Script" path="res://assets/interior/trimmed_wall.gd" id="25_wall"]
+[ext_resource type="Script" path="res://shop_player_camera.gd" id="26_player_camera"]
+[ext_resource type="Script" path="res://shop_touch_pad.gd" id="27_touch_pad"]
+[ext_resource type="Script" path="res://shop_touch_input.gd" id="28_touch_input"]
+[ext_resource type="Script" path="res://stock_order.gd" id="29_stock_order"]
+[ext_resource type="Texture2D" path="res://assets/retail/order_phone.svg" id="30_order_phone"]
+[ext_resource type="Script" path="res://stock_delivery.gd" id="31_stock_delivery"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Scanner"]
+bg_color = Color(0.83, 0.92, 0.87, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_ProductIcon"]
+
+[sub_resource type="Environment" id="Environment_PastelShop"]
+background_mode = 1
+background_color = Color(0.77, 0.71, 0.8, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.97, 0.91, 1, 1)
+ambient_light_energy = 0.7
+reflected_light_source = 2
+
+
+[sub_resource type="ShaderMaterial" id="Material_Floor"]
+shader = ExtResource("24_floor")
+shader_parameter/base_tone = Color(0.95, 0.86, 0.76, 1)
+shader_parameter/accent_tone = Color(0.80, 0.87, 0.81, 1)
+shader_parameter/seam_tone = Color(0.83, 0.77, 0.71, 1)
+shader_parameter/unit_size = Vector2(0.6, 0.6)
+
+[sub_resource type="ShaderMaterial" id="Material_DaycareFloor"]
+shader = ExtResource("24_floor")
+shader_parameter/base_tone = Color(0.89, 0.73, 0.61, 1)
+shader_parameter/accent_tone = Color(0.96, 0.84, 0.72, 1)
+shader_parameter/seam_tone = Color(0.82, 0.68, 0.58, 1)
+shader_parameter/unit_size = Vector2(1.35, 0.25)
+shader_parameter/plank_layout = true
+
+[sub_resource type="StandardMaterial3D" id="Material_Wall"]
+albedo_color = Color(0.96, 0.88, 0.83, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_Ceiling"]
+albedo_color = Color(0.96, 0.90, 0.85, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Material_Wood"]
+albedo_color = Color(0.74, 0.57, 0.52, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_ShelfFrame"]
+albedo_color = Color(0.55, 0.75, 0.65, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_ShelfInterior"]
+albedo_color = Color(0.81, 0.87, 0.76, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_Rug"]
+albedo_color = Color(0.62, 0.79, 0.69, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_Mat"]
+albedo_color = Color(0.69, 0.56, 0.75, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_Food"]
+albedo_color = Color(0.9, 0.59, 0.55, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_Water"]
+albedo_color = Color(0.61, 0.76, 0.88, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_Blockout"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_ShelfTap"]
+size = Vector3(0.82, 1.58, 2.69)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mubfq"]
+size = Vector3(6, 0.2, 6)
+
+[node name="Node3D" type="Node3D" unique_id=1543349137]
+
+[node name="TouchInput" type="Node" parent="."]
+script = ExtResource("28_touch_input")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_PastelShop")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=2047100677]
+material_override = SubResource("Material_Floor")
+mesh = SubResource("BoxMesh_mubfq")
+
+[node name="ShopLayout" type="Node3D" parent="."]
+
+[node name="InteriorShell" type="Node3D" parent="ShopLayout"]
+
+[node name="ShopCeiling" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(0, 2.66, 0)
+scale = Vector3(6, 0.10, 6)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Ceiling")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="DaycareCeiling" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(0, 2.66, -5.2)
+scale = Vector3(6, 0.10, 4.4)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Ceiling")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="RightUpperWall" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(2.94, 1.78, -2.2)
+scale = Vector3(0.12, 1.69, 10.4)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="AboveShopWindows" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(-2.94, 2.026, 1.045)
+scale = Vector3(0.12, 1.173, 3.91)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="LeftUpperWall" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(-2.94, 1.778, -4.725)
+scale = Vector3(0.12, 1.693, 5.35)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="AboveDaycareWindows" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(0, 2.026, -7.34)
+scale = Vector3(6, 1.173, 0.12)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="FrontLeftUpperWall" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(-1.89, 1.462, 2.94)
+scale = Vector3(2.22, 2.325, 0.12)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="FrontRightUpperWall" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(1.89, 1.462, 2.94)
+scale = Vector3(2.22, 2.325, 0.12)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="EntranceHeader" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(0, 2.387, 2.94)
+scale = Vector3(1.56, 0.474, 0.12)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="DaycareDoorHeader" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(0, 2.38, -3)
+scale = Vector3(6, 0.485, 0.12)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="DaycareLeftUpperPartition" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(-2.49, 1.63, -3)
+scale = Vector3(1.02, 1.98, 0.12)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="DaycareRightUpperPartition" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(1.35, 1.63, -3)
+scale = Vector3(3.30, 1.98, 0.12)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="DaycareDoorSign" type="Label3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(-1.14, 2.29, -2.928)
+layers = 262144
+text = "Daycare"
+modulate = Color(0.37, 0.27, 0.38, 1)
+outline_size = 0
+font_size = 48
+pixel_size = 0.005
+
+[node name="StockroomDoorHeader" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(-2.94, 2.382, -1.52)
+scale = Vector3(0.12, 0.48, 1.06)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="StockroomCeiling" type="MeshInstance3D" parent="ShopLayout/InteriorShell"]
+position = Vector3(-4.15, 2.66, -1.6)
+scale = Vector3(2.30, 0.10, 2.80)
+layers = 262144
+cast_shadow = 0
+material_override = SubResource("Material_Ceiling")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="LeftWall" type="Node3D" parent="ShopLayout"]
+position = Vector3(-2.94, 0.1, 1.045)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("25_wall")
+window_count = 2
+
+[node name="LeftWallBehindDoor" type="Node3D" parent="ShopLayout"]
+position = Vector3(-2.94, 0.1, -2.525)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("25_wall")
+width = 0.95
+height = 0.84
+window_count = 0
+
+[node name="RightWall" type="Node3D" parent="ShopLayout"]
+position = Vector3(2.94, 0.1, 0)
+rotation = Vector3(0, -1.5707963, 0)
+script = ExtResource("25_wall")
+width = 6.0
+height = 0.84
+window_count = 0
+
+[node name="FrontLeft" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(-1.89, 0.21, 2.94)
+scale = Vector3(2.22, 0.22, 0.12)
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="FrontRight" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(1.89, 0.21, 2.94)
+scale = Vector3(2.22, 0.22, 0.12)
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="EntranceMat" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(0, 0.113, 2.65)
+scale = Vector3(1.48, 0.026, 0.55)
+material_override = SubResource("Material_Mat")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="CheckInMat" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(-1.25, 0.113, 1.65)
+scale = Vector3(1.25, 0.026, 0.85)
+material_override = SubResource("Material_Mat")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="ShelfBack" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(2.73, 0.862, -1.41)
+scale = Vector3(0.13, 1.522, 2.56)
+material_override = SubResource("Material_ShelfInterior")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="ShelfBase" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(2.4, 0.21, -1.41)
+scale = Vector3(0.65, 0.22, 2.45)
+material_override = SubResource("Material_ShelfFrame")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="ShelfMiddle" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(2.4, 0.56, -1.41)
+scale = Vector3(0.65, 0.1, 2.45)
+material_override = SubResource("Material_ShelfFrame")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="ShelfTop" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(2.4, 1.03, -1.41)
+scale = Vector3(0.65, 0.1, 2.45)
+material_override = SubResource("Material_ShelfFrame")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="ShelfSideA" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(2.35, 0.87, -2.7)
+scale = Vector3(0.72, 1.54, 0.105)
+material_override = SubResource("Material_ShelfFrame")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="ShelfSideB" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(2.35, 0.87, -0.12)
+scale = Vector3(0.72, 1.54, 0.105)
+material_override = SubResource("Material_ShelfFrame")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="ShelfCrown" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(2.36, 1.62, -1.41)
+scale = Vector3(0.78, 0.1, 2.69)
+material_override = SubResource("Material_ShelfFrame")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="ShelfSign" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(1.945, 1.62, -1.41)
+scale = Vector3(0.042, 0.2, 0.81)
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="TopShelfTrim" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(2.06, 1.044, -1.41)
+scale = Vector3(0.046, 0.069, 2.45)
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="MiddleShelfTrim" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(2.06, 0.576, -1.41)
+scale = Vector3(0.046, 0.069, 2.45)
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="ShelfPlinth" type="MeshInstance3D" parent="ShopLayout"]
+position = Vector3(2.06, 0.22, -1.41)
+scale = Vector3(0.06, 0.13, 2.45)
+material_override = SubResource("Material_ShelfFrame")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="ShelfSignText" type="Label3D" parent="ShopLayout"]
+position = Vector3(1.921, 1.62, -1.41)
+rotation = Vector3(0, -1.5707963, 0)
+text = "Pet supplies"
+modulate = Color(0.28, 0.24, 0.30, 1)
+font_size = 48
+pixel_size = 0.0024
+outline_size = 0
+
+[node name="CheckoutCounter" parent="ShopLayout" instance=ExtResource("7_counter")]
+position = Vector3(1.95, 0.1, 1.55)
+
+[node name="CheckoutTop" type="MeshInstance3D" parent="ShopLayout"]
+visible = false
+position = Vector3(1.95, 0.81, 1.55)
+scale = Vector3(0.86, 0.1, 2.2)
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="EntranceLabel" type="Label3D" parent="ShopLayout" groups=["shop_hud"]]
+modulate = Color(0.28, 0.22, 0.32, 1)
+outline_modulate = Color(0.98, 0.92, 0.87, 1)
+position = Vector3(0, 0.135, 2.68)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Entrance"
+font_size = 48
+pixel_size = 0.004
+outline_size = 8
+
+[node name="CheckInLabel" type="Label3D" parent="ShopLayout" groups=["shop_hud"]]
+modulate = Color(0.28, 0.22, 0.32, 1)
+outline_modulate = Color(0.98, 0.92, 0.87, 1)
+position = Vector3(-1.25, 0.143, 1.94)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Check-in"
+font_size = 48
+pixel_size = 0.004
+outline_size = 8
+
+[node name="RetailLabel" type="Label3D" parent="ShopLayout" groups=["shop_hud"]]
+modulate = Color(0.28, 0.22, 0.32, 1)
+outline_modulate = Color(0.98, 0.92, 0.87, 1)
+position = Vector3(1.43, 0.143, -1.41)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Retail shelf"
+font_size = 48
+pixel_size = 0.004
+outline_size = 8
+
+[node name="CheckoutLabel" type="Label3D" parent="ShopLayout" groups=["shop_hud"]]
+modulate = Color(0.28, 0.22, 0.32, 1)
+outline_modulate = Color(0.98, 0.92, 0.87, 1)
+position = Vector3(1.1, 0.15, 2.4)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Checkout"
+font_size = 48
+pixel_size = 0.004
+outline_size = 8
+
+[node name="DaycareDesk" type="Node" parent="."]
+script = ExtResource("5_daycare_desk")
+
+[node name="CheckoutLine" type="Node" parent="."]
+script = ExtResource("23_checkout_line")
+
+[node name="ShopOpening" type="VBoxContainer" parent="." groups=["shop_hud"]]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -72.0
+offset_top = 84.0
+offset_right = 72.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("12_theme")
+
+[node name="DayStatus" type="Label" parent="ShopOpening"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Day 1 · Prep"
+
+[node name="OpenShop" type="Button" parent="ShopOpening"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 46)
+text = "Open Shop"
+
+[node name="DaycareRoom" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="DaycareRoom"]
+position = Vector3(0, 0, -5.2)
+scale = Vector3(6, 0.2, 4.4)
+material_override = SubResource("Material_DaycareFloor")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="BackWall" type="Node3D" parent="DaycareRoom"]
+position = Vector3(0, 0.1, -7.34)
+script = ExtResource("25_wall")
+width = 6.0
+window_count = 2
+panel_color = Color(0.74, 0.84, 0.75, 1)
+
+[node name="LeftWall" type="Node3D" parent="DaycareRoom"]
+position = Vector3(-2.94, 0.1, -5.2)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("25_wall")
+width = 4.4
+height = 0.84
+window_count = 0
+panel_color = Color(0.74, 0.84, 0.75, 1)
+
+[node name="RightWall" type="Node3D" parent="DaycareRoom"]
+position = Vector3(2.94, 0.1, -5.2)
+rotation = Vector3(0, -1.5707963, 0)
+script = ExtResource("25_wall")
+width = 4.4
+height = 0.84
+window_count = 0
+panel_color = Color(0.74, 0.84, 0.75, 1)
+
+[node name="PartitionLeft" type="MeshInstance3D" parent="DaycareRoom"]
+position = Vector3(-2.49, 0.37, -3)
+scale = Vector3(1.02, 0.54, 0.12)
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="PartitionRight" type="MeshInstance3D" parent="DaycareRoom"]
+position = Vector3(1.35, 0.37, -3)
+scale = Vector3(3.3, 0.54, 0.12)
+material_override = SubResource("Material_Wall")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="Threshold" type="MeshInstance3D" parent="DaycareRoom"]
+position = Vector3(-1.14, 0.113, -3)
+scale = Vector3(1.68, 0.026, 0.42)
+material_override = SubResource("Material_Wood")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="DaycareRug" type="MeshInstance3D" parent="DaycareRoom"]
+position = Vector3(0, 0.113, -5.32)
+scale = Vector3(4.9, 0.026, 2.8)
+material_override = SubResource("Material_Rug")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="FoodBowl" type="MeshInstance3D" parent="DaycareRoom"]
+position = Vector3(-0.49, 0.19, -6.45)
+scale = Vector3(0.32, 0.13, 0.32)
+material_override = SubResource("Material_Food")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="WaterBowl" type="MeshInstance3D" parent="DaycareRoom"]
+position = Vector3(0.49, 0.19, -6.45)
+scale = Vector3(0.32, 0.13, 0.32)
+material_override = SubResource("Material_Water")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="DaycareLabel" type="Label3D" parent="DaycareRoom" groups=["shop_hud"]]
+modulate = Color(0.28, 0.22, 0.32, 1)
+outline_modulate = Color(0.98, 0.92, 0.87, 1)
+position = Vector3(0, 0.143, -4.14)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Daycare"
+font_size = 48
+pixel_size = 0.006
+outline_size = 8
+
+[node name="PetBed" type="MeshInstance3D" parent="." unique_id=829686268 node_paths=PackedStringArray("puppy", "pickup_spot") groups=["daycare_beds"]]
+position = Vector3(-1.4, 0.25, -5.45)
+script = ExtResource("1_viryw")
+bed_area = Rect2(-1.75, -6.15, 1, 1.35)
+puppy = NodePath("../Puppy")
+pickup_spot = NodePath("../VisitRoute/Pickup")
+
+[node name="StarterBedModel" parent="PetBed" instance=ExtResource("3_starter_bed")]
+
+[node name="BedLabel" type="Label3D" parent="PetBed" groups=["shop_hud"]]
+modulate = Color(0.28, 0.22, 0.32, 1)
+outline_modulate = Color(0.98, 0.92, 0.87, 1)
+position = Vector3(0, 0.7, 0)
+billboard = 1
+text = "Bed 1"
+font_size = 40
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1990455943]
+position = Vector3(0.05, 1.58, 2.68)
+rotation = Vector3(-0.28, 0.12, 0)
+current = true
+fov = 70.0
+near = 0.08
+script = ExtResource("26_player_camera")
+
+[node name="PlayerTouch" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("12_theme")
+
+[node name="PlayerControls" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -175.0
+offset_right = 175.0
+offset_top = -39.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme = ExtResource("12_theme")
+text = "WASD to move · Right-drag or arrows to look"
+horizontal_alignment = 1
+
+[node name="Move" type="Control" parent="PlayerTouch"]
+layout_mode = 1
+anchor_right = 0.40
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -164.0
+offset_right = 0.0
+offset_bottom = -76.0
+mouse_filter = 2
+script = ExtResource("27_touch_pad")
+
+[node name="CheckoutCamera" type="Camera3D" parent="."]
+position = Vector3(3.32, 2.06, 1.53)
+rotation = Vector3(-0.48, 1.5707963, 0)
+fov = 54.0
+cull_mask = 786431
+
+[node name="CheckoutRegister" parent="." instance=ExtResource("23_checkout_register")]
+position = Vector3(1.72, 0.86, 0.87)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="CounterProductSpots" type="Node3D" parent="."]
+
+[node name="HandScanner" parent="." instance=ExtResource("11_scanner")]
+visible = false
+position = Vector3(2.095, 0.972, 1.38)
+rotation = Vector3(0, -2.09, 0)
+
+[node name="First" type="Marker3D" parent="CounterProductSpots"]
+position = Vector3(1.73, 0.86, 1.36)
+
+[node name="Second" type="Marker3D" parent="CounterProductSpots"]
+position = Vector3(1.73, 0.86, 1.72)
+
+[node name="Third" type="Marker3D" parent="CounterProductSpots"]
+position = Vector3(1.73, 0.86, 2.10)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=133788322]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 0, 0)
+light_color = Color(1, 0.95, 0.89, 1)
+light_energy = 0.8
+
+[node name="Puppy" parent="." unique_id=1462603698 instance=ExtResource("16_puppy_apricot")]
+visible = false
+metadata/breed = "Cavalier"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.43, 1.55)
+
+[node name="VisitRoute" type="Node3D" parent="."]
+
+[node name="Entrance" type="Marker3D" parent="VisitRoute"]
+position = Vector3(0, 0.1, 3.25)
+
+[node name="Aisle" type="Marker3D" parent="VisitRoute"]
+position = Vector3(0, 0.1, 1.25)
+
+[node name="DaycareDoorway" type="Marker3D" parent="VisitRoute"]
+position = Vector3(-1.14, 0.1, -3.55)
+
+[node name="CheckIn" type="Marker3D" parent="VisitRoute"]
+position = Vector3(-0.73, 0.1, 1.55)
+
+[node name="Checkout" type="Marker3D" parent="VisitRoute"]
+position = Vector3(0.94, 0.1, 1.55)
+
+[node name="CheckoutQueue" type="Marker3D" parent="VisitRoute"]
+position = Vector3(0.94, 0.1, 0.55)
+
+[node name="QueueMat" type="MeshInstance3D" parent="VisitRoute/CheckoutQueue"]
+position = Vector3(0, 0.013, 0)
+scale = Vector3(0.66, 0.026, 0.56)
+material_override = SubResource("Material_Mat")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="QueueMat2" type="MeshInstance3D" parent="VisitRoute/CheckoutQueue"]
+position = Vector3(0, 0.013, -0.82)
+scale = Vector3(0.66, 0.026, 0.56)
+material_override = SubResource("Material_Mat")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="QueueMat3" type="MeshInstance3D" parent="VisitRoute/CheckoutQueue"]
+position = Vector3(0, 0.013, -1.64)
+scale = Vector3(0.66, 0.026, 0.56)
+material_override = SubResource("Material_Mat")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="PuppyWaiting" type="Marker3D" parent="VisitRoute"]
+position = Vector3(-1.25, 0.43, 1.55)
+
+[node name="Pickup" type="Marker3D" parent="VisitRoute"]
+position = Vector3(-1.5, 0.46, -4.1)
+
+[node name="PickupMat" type="MeshInstance3D" parent="VisitRoute/Pickup"]
+position = Vector3(0, -0.340, 0)
+scale = Vector3(1.1, 0.026, 1.1)
+material_override = SubResource("Material_Mat")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="PickupLabel" type="Label3D" parent="VisitRoute/Pickup" groups=["shop_hud"]]
+modulate = Color(0.28, 0.22, 0.32, 1)
+outline_modulate = Color(0.98, 0.92, 0.87, 1)
+position = Vector3(0, -0.317, 0.36)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Pickup 1"
+font_size = 48
+pixel_size = 0.004
+outline_size = 8
+
+[node name="Pickup2" type="Marker3D" parent="VisitRoute"]
+position = Vector3(1.5, 0.46, -4.1)
+
+[node name="PickupMat" type="MeshInstance3D" parent="VisitRoute/Pickup2"]
+position = Vector3(0, -0.340, 0)
+scale = Vector3(1.1, 0.026, 1.1)
+material_override = SubResource("Material_Mat")
+mesh = SubResource("BoxMesh_Blockout")
+
+[node name="PickupLabel" type="Label3D" parent="VisitRoute/Pickup2" groups=["shop_hud"]]
+modulate = Color(0.28, 0.22, 0.32, 1)
+outline_modulate = Color(0.98, 0.92, 0.87, 1)
+position = Vector3(0, -0.317, 0.36)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Pickup 2"
+font_size = 48
+pixel_size = 0.004
+outline_size = 8
+
+[node name="Owner" type="Node3D" parent="." groups=["shop_walkers"]]
+visible = false
+
+[node name="Character" parent="Owner" instance=ExtResource("13_owner_blue")]
+
+[node name="CarrySpot" type="Marker3D" parent="Owner"]
+position = Vector3(-0.52, 0, 0)
+
+[node name="Daycare" type="VBoxContainer" parent="." groups=["shop_hud"]]
+theme = ExtResource("12_theme")
+offset_left = 16.0
+offset_top = 16.0
+script = ExtResource("2_e7rdd")
+bed_path = NodePath("../PetBed")
+owner_path = NodePath("../Owner")
+
+[node name="Title" type="Label" parent="Daycare"]
+layout_mode = 2
+text = "Bed 1"
+
+[node name="Status" type="Label" parent="Daycare"]
+layout_mode = 2
+text = "An owner is bringing in a puppy."
+
+[node name="Care" type="HBoxContainer" parent="Daycare"]
+layout_mode = 2
+
+[node name="Feed" type="Button" parent="Daycare/Care"]
+layout_mode = 2
+text = "Feed"
+
+[node name="Water" type="Button" parent="Daycare/Care"]
+layout_mode = 2
+text = "Give water"
+
+[node name="PetBed2" type="MeshInstance3D" parent="." node_paths=PackedStringArray("puppy", "pickup_spot") groups=["daycare_beds"]]
+position = Vector3(1.4, 0.25, -5.45)
+script = ExtResource("1_viryw")
+bed_area = Rect2(0.75, -6.15, 1, 1.35)
+puppy = NodePath("../Puppy2")
+pickup_spot = NodePath("../VisitRoute/Pickup2")
+bed_number = 2
+
+[node name="StarterBedModel" parent="PetBed2" instance=ExtResource("3_starter_bed")]
+
+[node name="BedLabel" type="Label3D" parent="PetBed2" groups=["shop_hud"]]
+modulate = Color(0.28, 0.22, 0.32, 1)
+outline_modulate = Color(0.98, 0.92, 0.87, 1)
+position = Vector3(0, 0.7, 0)
+billboard = 1
+text = "Bed 2"
+font_size = 40
+
+[node name="Puppy2" parent="." instance=ExtResource("17_puppy_cocoa")]
+visible = false
+metadata/breed = "Dachshund"
+position = Vector3(-1.25, 0.43, 1.55)
+
+[node name="Owner2" type="Node3D" parent="." groups=["shop_walkers"]]
+visible = false
+
+[node name="Character" parent="Owner2" instance=ExtResource("14_owner_lavender")]
+
+[node name="CarrySpot" type="Marker3D" parent="Owner2"]
+position = Vector3(-0.52, 0, 0)
+
+[node name="Daycare2" type="VBoxContainer" parent="." groups=["shop_hud"]]
+theme = ExtResource("12_theme")
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 16.0
+offset_right = -16.0
+grow_horizontal = 0
+script = ExtResource("2_e7rdd")
+bed_path = NodePath("../PetBed2")
+owner_path = NodePath("../Owner2")
+
+[node name="Title" type="Label" parent="Daycare2"]
+layout_mode = 2
+text = "Bed 2"
+
+[node name="Status" type="Label" parent="Daycare2"]
+layout_mode = 2
+text = "Bed available"
+
+[node name="Care" type="HBoxContainer" parent="Daycare2"]
+layout_mode = 2
+
+[node name="Feed" type="Button" parent="Daycare2/Care"]
+layout_mode = 2
+text = "Feed"
+
+[node name="Water" type="Button" parent="Daycare2/Care"]
+layout_mode = 2
+text = "Give water"
+
+[node name="RetailShelf" type="Node3D" parent="."]
+script = ExtResource("6_retail")
+
+[node name="ShelfTags" type="Node3D" parent="RetailShelf"]
+visible = false
+
+[node name="Top" parent="RetailShelf/ShelfTags" instance=ExtResource("21_shelf_stock_tag")]
+position = Vector3(2.024, 1.044, -1.41)
+
+[node name="Middle" parent="RetailShelf/ShelfTags" instance=ExtResource("21_shelf_stock_tag")]
+position = Vector3(2.024, 0.576, -1.41)
+
+[node name="ShelfCamera" type="Camera3D" parent="RetailShelf"]
+position = Vector3(0.38, 1.4, -1.41)
+rotation = Vector3(-0.31, -1.5707963, 0)
+projection = 1
+cull_mask = 786431
+size = 2.18
+script = ExtResource("19_shop_camera")
+minimum_visible_width = 2.82
+
+[node name="ShelfView" type="Control" parent="RetailShelf"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = ExtResource("12_theme")
+
+[node name="Done" type="Button" parent="RetailShelf/ShelfView"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -118.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 64.0
+text = "Done"
+
+[node name="Products" type="HBoxContainer" parent="RetailShelf/ShelfView"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -117.0
+offset_right = -16.0
+offset_bottom = -38.0
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="Treats" type="VBoxContainer" parent="RetailShelf/ShelfView/Products"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="Button" parent="RetailShelf/ShelfView/Products/Treats"]
+layout_mode = 2
+custom_minimum_size = Vector2(76, 62)
+focus_mode = 0
+flat = true
+expand_icon = true
+theme_override_constants/icon_max_width = 68
+theme_override_styles/normal = SubResource("StyleBox_ProductIcon")
+theme_override_styles/hover = SubResource("StyleBox_ProductIcon")
+theme_override_styles/pressed = SubResource("StyleBox_ProductIcon")
+
+[node name="Reserve" type="Label" parent="RetailShelf/ShelfView/Products/Treats"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Selected" type="ColorRect" parent="RetailShelf/ShelfView/Products/Treats"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+custom_minimum_size = Vector2(28, 3)
+size_flags_horizontal = 4
+mouse_filter = 2
+color = Color(0.35, 0.55, 0.46, 1)
+
+[node name="Bones" type="VBoxContainer" parent="RetailShelf/ShelfView/Products"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="Button" parent="RetailShelf/ShelfView/Products/Bones"]
+layout_mode = 2
+custom_minimum_size = Vector2(76, 62)
+focus_mode = 0
+flat = true
+expand_icon = true
+theme_override_constants/icon_max_width = 68
+theme_override_styles/normal = SubResource("StyleBox_ProductIcon")
+theme_override_styles/hover = SubResource("StyleBox_ProductIcon")
+theme_override_styles/pressed = SubResource("StyleBox_ProductIcon")
+
+[node name="Reserve" type="Label" parent="RetailShelf/ShelfView/Products/Bones"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Selected" type="ColorRect" parent="RetailShelf/ShelfView/Products/Bones"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+custom_minimum_size = Vector2(28, 3)
+size_flags_horizontal = 4
+mouse_filter = 2
+color = Color(0.35, 0.55, 0.46, 1)
+
+
+[node name="Hint" type="Label" parent="RetailShelf/ShelfView"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -34.0
+offset_bottom = -10.0
+horizontal_alignment = 1
+text = "Choose a product"
+
+[node name="TreatPreview" parent="RetailShelf/ShelfView" instance=ExtResource("20_product_preview")]
+
+[node name="BonePreview" parent="RetailShelf/ShelfView" instance=ExtResource("20_product_preview")]
+
+[node name="PricePad" parent="RetailShelf/ShelfView" instance=ExtResource("22_shelf_price_pad")]
+
+[node name="Stockroom" type="Node3D" parent="RetailShelf"]
+
+[node name="Floor" type="MeshInstance3D" parent="RetailShelf/Stockroom"]
+position = Vector3(-4.15, 0, -1.6)
+scale = Vector3(2.3, 0.2, 2.8)
+mesh = SubResource("BoxMesh_Blockout")
+material_override = SubResource("Material_DaycareFloor")
+
+[node name="BackWall" type="MeshInstance3D" parent="RetailShelf/Stockroom"]
+position = Vector3(-4.15, 1.355, -2.94)
+scale = Vector3(2.3, 2.51, 0.12)
+mesh = SubResource("BoxMesh_Blockout")
+material_override = SubResource("Material_Wall")
+
+[node name="OuterWall" type="MeshInstance3D" parent="RetailShelf/Stockroom"]
+position = Vector3(-5.24, 1.355, -1.6)
+scale = Vector3(0.12, 2.51, 2.8)
+mesh = SubResource("BoxMesh_Blockout")
+material_override = SubResource("Material_Wall")
+
+[node name="FrontWall" type="MeshInstance3D" parent="RetailShelf/Stockroom"]
+position = Vector3(-4.15, 1.355, -0.26)
+scale = Vector3(2.3, 2.51, 0.12)
+mesh = SubResource("BoxMesh_Blockout")
+material_override = SubResource("Material_Wall")
+
+[node name="DoorThreshold" type="MeshInstance3D" parent="RetailShelf/Stockroom"]
+position = Vector3(-3, 0.113, -1.48)
+scale = Vector3(0.38, 0.026, 1.14)
+mesh = SubResource("BoxMesh_Blockout")
+material_override = SubResource("Material_Wood")
+
+[node name="StockroomLabel" type="Label3D" parent="RetailShelf/Stockroom" groups=["shop_hud"]]
+modulate = Color(0.28, 0.22, 0.32, 1)
+outline_modulate = Color(0.98, 0.92, 0.87, 1)
+position = Vector3(-4.15, 0.143, -0.79)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Stockroom"
+font_size = 48
+pixel_size = 0.004
+outline_size = 8
+
+[node name="TreatCrate" parent="RetailShelf/Stockroom" instance=ExtResource("18_open_crate")]
+position = Vector3(-4.19, 0.211, -2.24)
+scale = Vector3(1.7, 1.7, 1.7)
+material_override = SubResource("Material_Food")
+
+[node name="ToyCrate" parent="RetailShelf/Stockroom" instance=ExtResource("18_open_crate")]
+position = Vector3(-4.19, 0.211, -1.29)
+scale = Vector3(1.7, 1.7, 1.7)
+material_override = SubResource("Material_Water")
+
+[node name="BrowseSpots" type="Node3D" parent="RetailShelf"]
+
+[node name="Far" type="Marker3D" parent="RetailShelf/BrowseSpots"]
+position = Vector3(1.62, 0.1, -2.36)
+
+[node name="Center" type="Marker3D" parent="RetailShelf/BrowseSpots"]
+position = Vector3(1.62, 0.1, -1.48)
+
+[node name="Near" type="Marker3D" parent="RetailShelf/BrowseSpots"]
+position = Vector3(1.62, 0.1, -0.60)
+
+[node name="ShelfTap" type="Area3D" parent="RetailShelf"]
+position = Vector3(2.4, 0.88, -1.41)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RetailShelf/ShelfTap"]
+shape = SubResource("BoxShape_ShelfTap")
+
+[node name="Stock" type="Node3D" parent="RetailShelf"]
+
+[node name="TopRow" type="Node3D" parent="RetailShelf/Stock"]
+position = Vector3(2.36, 1.08, -1.41)
+
+[node name="MiddleRow" type="Node3D" parent="RetailShelf/Stock"]
+position = Vector3(2.36, 0.61, -1.41)
+
+[node name="RetailStatus" type="VBoxContainer" parent="RetailShelf" groups=["shop_hud"]]
+theme = ExtResource("12_theme")
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -100.0
+offset_right = 270.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="StockStatus" type="Label" parent="RetailShelf/RetailStatus"]
+layout_mode = 2
+
+[node name="CheckoutHint" type="Label" parent="RetailShelf/RetailStatus"]
+visible = false
+layout_mode = 2
+text = "Click the counter to ring up the basket."
+
+[node name="CheckoutPayment" type="Control" parent="." node_paths=PackedStringArray("counter", "closeup_camera", "product_spots", "hand_scanner")]
+theme = ExtResource("12_theme")
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_checkout")
+counter = NodePath("../ShopLayout/CheckoutTop")
+closeup_camera = NodePath("../CheckoutCamera")
+product_spots = NodePath("../CounterProductSpots")
+hand_scanner = NodePath("../HandScanner")
+
+[node name="BackToShop" type="Button" parent="CheckoutPayment"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 152.0
+offset_bottom = 64.0
+text = "Back to Shop"
+
+[node name="PaymentLayout" type="CenterContainer" parent="CheckoutPayment"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ResetCustomerHearts" type="Button" parent="CheckoutPayment"]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 74.0
+offset_right = 162.0
+offset_bottom = 114.0
+text = "Reset hearts (dev)"
+tooltip_text = "Set this shopper to 0 hearts and clear their membership."
+
+[node name="Panel" type="PanelContainer" parent="CheckoutPayment/PaymentLayout"]
+custom_minimum_size = Vector2(304, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="CheckoutPayment/PaymentLayout/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="CheckoutPayment/PaymentLayout/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Hearts" type="Label" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.27, 0.42, 1)
+
+[node name="MembershipActions" type="HBoxContainer" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="OfferMembership" type="Button" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content/MembershipActions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Offer membership"
+
+[node name="SkipMembership" type="Button" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content/MembershipActions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Skip"
+
+[node name="HandForm" type="Button" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Hand over form"
+
+[node name="MembershipForm" type="VBoxContainer" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PrintMembership" type="Button" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content/MembershipForm"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Print card"
+
+[node name="Cash" type="VBoxContainer" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CashActions" type="HBoxContainer" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content/Cash"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ClearChange" type="Button" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content/Cash/CashActions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear change"
+
+[node name="GiveChange" type="Button" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content/Cash/CashActions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Give change"
+
+[node name="CardPayment" type="VBoxContainer" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ScanRow" type="HBoxContainer" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content/CardPayment"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Card" type="Button" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content/CardPayment/ScanRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Drag card"
+
+[node name="Scanner" type="Label" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content/CardPayment/ScanRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(150, 44)
+mouse_filter = 0
+theme_override_styles/normal = SubResource("StyleBox_Scanner")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Amount" type="LineEdit" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content/CardPayment"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+placeholder_text = "Amount to charge (e.g. 8.65)"
+max_length = 9
+
+[node name="Charge" type="Button" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content/CardPayment"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "Charge card"
+
+[node name="Feedback" type="Label" parent="CheckoutPayment/PaymentLayout/Panel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 22)
+autowrap_mode = 2
+
+[node name="StockOrder" type="Control" parent="."]
+theme = ExtResource("12_theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("29_stock_order")
+
+[node name="StockDelivery" type="Node3D" parent="."]
+script = ExtResource("31_stock_delivery")
+
+[node name="Phone" type="Button" parent="StockOrder" groups=["shop_hud"]]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -173.0
+offset_top = -66.0
+offset_right = -16.0
+offset_bottom = -16.0
+text = "Order stock"
+icon = ExtResource("30_order_phone")
+
+[node name="Modal" type="ColorRect" parent="StockOrder"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.25, 0.19, 0.28, 0.59)

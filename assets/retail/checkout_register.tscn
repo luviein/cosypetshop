@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://assets/retail/checkout_register.gd" id="1_register"]
+
+[node name="CheckoutRegister" type="Node3D"]
+script = ExtResource("1_register")

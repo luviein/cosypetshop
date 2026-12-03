@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="BodyMesh"]
+size = Vector3(0.47, 0.13, 0.39)
+
+[sub_resource type="BoxMesh" id="LidMesh"]
+size = Vector3(0.49, 0.041, 0.41)
+
+[sub_resource type="StandardMaterial3D" id="VanillaLid"]
+albedo_color = Color(0.96, 0.86, 0.72, 1)
+
+[node name="StockCrate" type="MeshInstance3D"]
+mesh = SubResource("BodyMesh")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.081, 0)
+mesh = SubResource("LidMesh")
+material_override = SubResource("VanillaLid")
+
+[node name="ProductIcon" type="Sprite3D" parent="Lid"]
+position = Vector3(-0.105, 0.022, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+pixel_size = 0.00365
+
+[node name="Amount" type="Label3D" parent="Lid"]
+position = Vector3(0.111, 0.022, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+modulate = Color(0.28, 0.21, 0.32, 1)
+pixel_size = 0.004
+font_size = 54
+outline_size = 0

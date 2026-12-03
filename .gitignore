@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Local builds and review artifacts
+/*.apk
+/*.tmp
+/stock-order-mockup.png
+/stock-order-mockup.png.import
+/lid_count_temp.gd.uid
+/.review/*
+!/.review/golden_retriever_trolley.blend

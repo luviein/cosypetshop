@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://retail_shopper.gd" id="1_shopper"]
+[ext_resource type="PackedScene" path="res://assets/retail/market_basket.glb" id="2_basket"]
+
+[node name="RetailShopper" type="Node3D" groups=["shop_walkers"]]
+visible = false
+script = ExtResource("1_shopper")
+
+[node name="Dialogue" type="Label3D" parent="."]
+visible = false
+position = Vector3(0, 1.5, 0)
+billboard = 1
+no_depth_test = true
+font_size = 48
+pixel_size = 0.003
+outline_size = 11
+outline_modulate = Color(0.28, 0.21, 0.30, 1)
+
+[node name="Basket" type="Node3D" parent="."]
+position = Vector3(0.34, 0.45, 0.22)
+
+[node name="BasketModel" parent="Basket" instance=ExtResource("2_basket")]

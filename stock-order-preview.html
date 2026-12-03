@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Shop Supplier</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e4dcea; color: #463025; font: 16px system-ui, sans-serif; }
+  .phone { width: min(100%, 660px); height: 100dvh; margin: auto; display: flex; flex-direction: column; background: #f5e6ce; box-shadow: 0 0 30px #5b3b4926; }
+  .browser { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #fdfaf6; }
+  .address { flex: 1; background: #eeeaeb; border-radius: 24px; padding: 9px 15px; font-size: 14px; }
+  .heading { padding: 10px 14px 8px; text-align: center; }
+  h1 { margin: 0 0 2px; font: 900 clamp(21px, 5.6vw, 33px) system-ui; color: #74472f; }
+  .heading p { margin: 0; font-weight: 650; }
+  .filters { padding: 0 12px 8px; }
+  input { width: 100%; border: 1px solid #927057; border-radius: 10px; padding: 9px 12px; color: inherit; font: inherit; background: #fff7e8; }
+  .categories { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: thin; }
+  button { cursor: pointer; color: inherit; font: inherit; font-weight: 700; }
+  .chip { padding: 5px 10px; border: 1px solid #977258; border-radius: 20px; background: #f7dcc2; white-space: nowrap; }
+  .chip[aria-pressed="true"] { background: #dcba9d; border-color: #694733; }
+  .catalog { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 12px 12px; scrollbar-color: #be9580 #f2ddc5; scrollbar-width: thin; }
+  .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  article { display: grid; grid-template-columns: 30% 1fr; align-items: center; min-height: 124px; gap: 4px; padding: 6px; background: #fff7e8; border: 1px solid #9b795f; border-radius: 12px; }
+  .icon { min-width: 0; text-align: center; font-size: clamp(25px, 7vw, 46px); }
+  .icon img { width: 100%; max-height: 66px; object-fit: contain; }
+  .product { text-align: center; min-width: 0; }
+  h2 { font-size: clamp(13px, 3.25vw, 17px); line-height: 1.1; margin: 2px 0 4px; }
+  .price { font-size: 14px; font-weight: 700; }
+  .quantity { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 5px; }
+  .step { border: 1px solid #6c493b; border-radius: 7px; width: 34px; height: 36px; background: #a47966; color: white; font-size: 21px; }
+  .step:disabled { opacity: .4; cursor: default; }
+  output { min-width: 19px; font-weight: 750; font-variant-numeric: tabular-nums; }
+  footer { padding: 9px 12px max(9px, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #f0d9bd; border-top: 1px solid #b28d6d; }
+  .summary { font-size: clamp(11px, 3vw, 15px); }
+  .summary strong { display: block; font-size: 1.22em; }
+  .place { padding: 10px 13px; background: #a9c498; border: 2px solid #66855d; border-radius: 12px; white-space: nowrap; }
+  .place:disabled { opacity: .48; cursor: default; }
+  .status { margin: 0; padding: 6px 12px; background: #e0ecd5; text-align: center; font-size: 14px; }
+  .empty { text-align: center; padding: 28px; }
+</style>
+</head>
+<body>
+<main class="phone">
+  <div class="browser"><span aria-hidden="true">⌂</span><span class="address">🔒 petshopsupplier.example/order</span></div>
+  <header class="heading"><h1>🐾 Stock Order Portal</h1><p>Pet Shop Supplier</p></header>
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search products…" aria-label="Search products">
+    <nav class="categories" aria-label="Product categories"></nav>
+  </div>
+  <section class="catalog" aria-label="Product catalog"><div class="products"></div></section>
+  <p class="status" role="status" hidden></p>
+  <footer>
+    <div class="summary" aria-live="polite">
+      <div id="subtotal"></div>
+      <div id="delivery"></div>
+      <strong id="total"></strong>
+    </div>
+    <button type="button" class="place" disabled>Place order</button>
+  </footer>
+</main>
+<script>
+  const products = [
+    ['Dog treats', 'Food', 200, 'assets/retail/treats_crate_icon.svg'],
+    ['Chew bone', 'Toys', 300, 'assets/retail/toy_crate_icon.svg'],
+    ['Squeaky plush toy', 'Toys', 650, '🧸'],
+    ['Tennis ball set', 'Toys', 499, '🎾'],
+    ['Ceramic food bowl', 'Accessories', 1100, '🥣'],
+    ['Patterned collar', 'Accessories', 750, '🎀'],
+    ['Nylon leash', 'Accessories', 990, '🪢'],
+    ['Gentle shampoo', 'Grooming', 1200, '🧴'],
+    ['Catnip mouse', 'Toys', 350, '🐭'],
+    ['Sisal scratch post', 'Accessories', 1899, '🪵'],
+    ['Grooming brush', 'Grooming', 850, '🪮'],
+    ['Cozy pet bed', 'Accessories', 2500, '🛏️'],
+    ['Crunchy kitten bites', 'Food', 550, '🐟'],
+    ['Pet travel carrier', 'Accessories', 2200, '🧺'],
+    ['Puppy biscuits', 'Food', 475, '🍪'],
+    ['Soft grooming towel', 'Grooming', 725, '🧼'],
+  ];
+  const quantities = products.map(() => 0);
+  const fee = 250;
+  const money = cents => '$' + (cents / 100).toFixed(2);
+  const search = document.querySelector('#search');
+  const categories = document.querySelector('.categories');
+  const grid = document.querySelector('.products');
+  const catalog = document.querySelector('.catalog');
+  const order = document.querySelector('.place');
+  const status = document.querySelector('.status');
+  let category = 'All';
+
+  for (const name of ['All', 'Toys', 'Food', 'Accessories', 'Grooming']) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chip';
+    button.textContent = name;
+    button.setAttribute('aria-pressed', String(name === category));
+    button.addEventListener('click', () => {
+      category = name;
+      for (const chip of categories.children) chip.setAttribute('aria-pressed', String(chip === button));
+      refreshCatalog();
+    });
+    categories.append(button);
+  }
+
+  function updateOrder() {
+    const count = quantities.reduce((sum, quantity) => sum + quantity, 0);
+    const subtotal = products.reduce((sum, product, index) => sum + product[2] * quantities[index], 0);
+    document.querySelector('#subtotal').textContent = count + (count === 1 ? ' item' : ' items') + ' · Subtotal ' + money(subtotal);
+    document.querySelector('#delivery').textContent = 'Delivery ' + money(count ? fee : 0);
+    document.querySelector('#total').textContent = 'Total ' + money(subtotal + (count ? fee : 0));
+    order.disabled = count === 0;
+  }
+
+  function refreshCatalog() {
+    catalog.scrollTop = 0;
+    grid.replaceChildren();
+    const phrase = search.value.trim().toLowerCase();
+    products.forEach(([name, group, price, icon], index) => {
+      if ((category !== 'All' && group !== category) || !name.toLowerCase().includes(phrase)) return;
+      const card = document.createElement('article');
+      const art = icon.endsWith('.svg') ? '<img src="' + icon + '" alt="">' : icon;
+      card.innerHTML = '<div class="icon" aria-hidden="true">' + art + '</div><div class="product"><h2>' + name +
+        '</h2><div class="price">' + money(price) + '</div><div class="quantity">' +
+        '<button type="button" class="step" aria-label="Remove one ' + name + '">−</button><output></output>' +
+        '<button type="button" class="step" aria-label="Add one ' + name + '">+</button></div></div>';
+      const [minus, plus] = card.querySelectorAll('.step');
+      const count = card.querySelector('output');
+      function updateCard() {
+        count.value = quantities[index];
+        minus.disabled = quantities[index] === 0;
+      }
+      minus.addEventListener('click', () => { quantities[index]--; updateCard(); updateOrder(); status.hidden = true; });
+      plus.addEventListener('click', () => { quantities[index]++; updateCard(); updateOrder(); status.hidden = true; });
+      updateCard();
+      grid.append(card);
+    });
+    if (!grid.children.length) grid.innerHTML = '<p class="empty">No products found.</p>';
+  }
+
+  search.addEventListener('input', refreshCatalog);
+  order.addEventListener('click', () => {
+    quantities.fill(0);
+    status.textContent = 'Test order placed. No stock or money changed in the game.';
+    status.hidden = false;
+    refreshCatalog();
+    updateOrder();
+  });
+  refreshCatalog();
+  updateOrder();
+</script>
+</body>
+</html>
