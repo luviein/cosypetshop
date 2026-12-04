@@ -8,7 +8,6 @@ const BED_HALF_SIZE = Vector3(0.7, 0.15, 0.5)
 const BED_CUSHION_HEIGHT = 0.085
 const PUPPY_HALF_HEIGHT = 0.3
 
-@export var bed_area: Rect2
 @export var puppy: Node3D
 @export var pickup_spot: Marker3D
 @export var bed_number := 1
@@ -16,9 +15,7 @@ const PUPPY_HALF_HEIGHT = 0.3
 var check_in_available := false
 var handoff_available := false
 var care_available := false
-var dragging_bed = false
 var dragging_puppy = false
-var bed_grab_offset = Vector3.ZERO
 var puppy_start_position = Vector3.ZERO
 var drag_position := Vector2.ZERO
 
@@ -31,14 +28,16 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
-	if dragging_puppy or dragging_bed:
+	if dragging_puppy:
 		move_dragged_object(drag_position)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if get_viewport().get_camera_3d().name == &"LayoutCamera":
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		start_drag(event.position)
-		if dragging_puppy or dragging_bed:
+		if dragging_puppy:
 			get_viewport().set_input_as_handled()
 
 
@@ -55,16 +54,9 @@ func start_drag(mouse_position: Vector2) -> void:
 			get_viewport().set_input_as_handled()
 			return
 
-	var hit = point_at_height(mouse_position, global_position.y + BED_HALF_SIZE.y)
-	if is_over_bed(hit):
-		dragging_bed = true
-		bed_grab_offset = hit - global_position
-
-
 func can_touch_drag(mouse_position: Vector2) -> bool:
 	var can_move_puppy := check_in_available or handoff_available
-	return (can_move_puppy and is_over_puppy(mouse_position)) \
-		or is_over_bed(point_at_height(mouse_position, global_position.y + BED_HALF_SIZE.y))
+	return can_move_puppy and is_over_puppy(mouse_position)
 
 
 func is_over_puppy(mouse_position: Vector2) -> bool:
@@ -76,7 +68,7 @@ func is_over_puppy(mouse_position: Vector2) -> bool:
 
 
 func move_dragged_object(mouse_position: Vector2) -> void:
-	if not dragging_puppy and not dragging_bed:
+	if not dragging_puppy:
 		return
 	drag_position = mouse_position
 	if dragging_puppy:
@@ -91,21 +83,9 @@ func move_dragged_object(mouse_position: Vector2) -> void:
 			hit = camera_at_carry_height + (hit - camera_at_carry_height).limit_length(2.1)
 		if hit != null:
 			puppy.global_position = hit
-	elif dragging_bed:
-		var hit = point_at_height(mouse_position, global_position.y + BED_HALF_SIZE.y)
-		if hit == null:
-			return
-
-		var target: Vector3 = hit - bed_grab_offset
-		global_position = Vector3(
-			clampf(target.x, bed_area.position.x, bed_area.end.x),
-			global_position.y,
-			clampf(target.z, bed_area.position.y, bed_area.end.y)
-		)
 
 
 func finish_drag(mouse_position: Vector2) -> void:
-	dragging_bed = false
 	if not dragging_puppy:
 		return
 
@@ -141,7 +121,7 @@ func is_over_bed(hit: Variant) -> bool:
 	if hit == null:
 		return false
 
-	var offset: Vector3 = hit - global_position
+	var offset := to_local(hit)
 	return absf(offset.x) <= BED_HALF_SIZE.x and absf(offset.z) <= BED_HALF_SIZE.z
 
 

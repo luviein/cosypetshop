@@ -28,3 +28,9 @@ Each day begins with a prep phase. The player can stock shelves and set prices b
 Give shoppers a few seconds to browse in separate spots before taking products. Keep walking customers spaced apart, including at the doors and checkout.
 
 The initial retail pilot rotates Mina Lim, Omar Aziz, and Irene Dubois. Apply each shopper's basket budget, hard markup limit, and chance of accepting a price above 120% of market. Leave declined products on the shelf. Expand to the rest of the roster after testing the pilot.
+
+## Review PNGs
+
+- Save user-facing review PNGs in the appropriate subfolder of `previews/`. Reuse a stable filename for each view, such as `pawclub-card.png`.
+- Every time you generate a review PNG, verify the new render and remove any older PNGs that it supersedes. Remove temporary render copies after the final preview is in place.
+- Keep distinct views, device sizes, approved references and game assets. If an outdated PNG is locked, save the new preview under a clear name and report which older file could not be removed.

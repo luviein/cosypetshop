@@ -9,18 +9,13 @@ const DAYCARE_BOUNDS = Rect2(-2.76, -7.16, 5.52, 3.99)
 const DAYCARE_DOOR = Rect2(-1.78, -3.30, 1.28, 0.62)
 const STOCKROOM_BOUNDS = Rect2(-5.12, -2.71, 2.05, 2.40)
 const STOCKROOM_DOOR = Rect2(-3.22, -1.95, 0.60, 0.89)
-const FIXTURES = [
-	Rect2(1.46, 0.27, 1.10, 2.56),
-	Rect2(1.96, -2.88, 0.85, 2.95),
-	Rect2(-4.62, -2.58, 0.86, 1.67),
-]
 
 var looking := false
 var use_touch := false
 
 @onready var touch_controls: Control = $"../PlayerTouch"
 @onready var move_pad := $"../PlayerTouch/Move"
-@onready var desktop_controls: Label = $"../PlayerControls"
+@onready var retail := $"../RetailShelf"
 
 
 func _ready() -> void:
@@ -34,7 +29,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var active: bool = is_current() and not $"../StockOrder".is_open()
 	touch_controls.visible = use_touch and active
-	desktop_controls.visible = not use_touch and active
+	if is_instance_valid(retail.stockroom_navigation):
+		retail.stockroom_navigation.visible = active and position.x < -3.13 and retail.stockroom_pages() > 1
 	if not active:
 		looking = false
 		move_pad.clear()
@@ -84,16 +80,21 @@ func move_in_shop(step: Vector3) -> void:
 
 func can_stand(point: Vector3) -> bool:
 	var floor_point := Vector2(point.x, point.z)
-	var is_inside := SHOP_BOUNDS.has_point(floor_point) or DAYCARE_BOUNDS.has_point(floor_point) \
+	var shop_bounds := SHOP_BOUNDS
+	shop_bounds.size.x += retail.expansion_width()
+	var is_inside := shop_bounds.has_point(floor_point) or DAYCARE_BOUNDS.has_point(floor_point) \
 		or DAYCARE_DOOR.has_point(floor_point) or STOCKROOM_BOUNDS.has_point(floor_point) \
 		or STOCKROOM_DOOR.has_point(floor_point)
 	if not is_inside:
 		return false
-	for fixture: Rect2 in FIXTURES:
-		if fixture.has_point(floor_point):
+	for rack: Node3D in get_tree().get_nodes_in_group("stockroom_racks"):
+		var local := rack.to_local(point)
+		if absf(local.x) < 0.295 + BODY_RADIUS and absf(local.z) < 0.59 + BODY_RADIUS:
 			return false
+	if $"../RetailShelf".blocks_player(point):
+		return false
 	for bed: Node3D in get_tree().get_nodes_in_group("daycare_beds"):
-		var offset := point - bed.global_position
+		var offset := bed.to_local(point)
 		if absf(offset.x) < 0.7 + BODY_RADIUS and absf(offset.z) < 0.5 + BODY_RADIUS:
 			return false
 	return true

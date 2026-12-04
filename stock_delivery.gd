@@ -19,8 +19,11 @@ func _process(_delta: float) -> void:
 		deliver(order.units)
 
 
-func deliver(units: Vector2i) -> void:
+func deliver(units: Dictionary) -> void:
 	delivering = true
+	var town := get_node_or_null("../TownExterior")
+	if town != null:
+		town.show_stock_delivery()
 	var walker := Node3D.new()
 	walker.name = "Stock delivery retriever"
 	walker.add_to_group("shop_walkers")
@@ -33,10 +36,8 @@ func deliver(units: Vector2i) -> void:
 	enable_fur_colors(dog)
 	dog.add_child(PETTING.new())
 	var boxes: Array[Node3D] = []
-	for index in range(2):
-		if units[index] > 0:
-			var box := add_cargo(dog, index, units[index])
-			boxes.append(box)
+	for index: int in units:
+		boxes.append(add_cargo(dog, index, units[index], boxes.size()))
 	var entry: Vector3 = shelf.entrance.global_position
 	var bend := Vector3(0, entry.y, -1.48)
 	var dock := Vector3(-3.88, entry.y, -1.48)
@@ -48,7 +49,7 @@ func deliver(units: Vector2i) -> void:
 	for box in boxes:
 		var product: int = box.get_meta("product")
 		box.reparent(self)
-		var target: Vector3 = shelf.stock_crates[product].global_position + Vector3.UP * 0.12
+		var target: Vector3 = shelf.delivery_target(product) + Vector3.UP * 0.12
 		unloading.tween_property(box, "global_position", target, 0.64)
 		unloading.tween_property(box, "scale", box.scale * 0.65, 0.64)
 	await unloading.finished
@@ -70,24 +71,25 @@ func enable_fur_colors(dog: Node3D) -> void:
 				material.vertex_color_use_as_albedo = true
 
 
-func add_cargo(dog: Node3D, index: int, units: int) -> Node3D:
+func add_cargo(dog: Node3D, index: int, units: int, slot: int) -> Node3D:
 	var cargo := Node3D.new()
-	cargo.name = "%s shipment" % shelf.PRODUCT_NAMES[index]
+	var product_name: String = shelf.products[index].name
+	cargo.name = "%s shipment" % product_name
 	cargo.set_meta("product", index)
 	dog.add_child(cargo)
-	cargo.position = Vector3(-0.34 if index == 0 else 0.34, 0.70, -1.94)
-	var color := TREAT_BOX if index == 0 else BONE_BOX
-	package_part(cargo, Vector3(0.58, 0.43, 0.68), Vector3.ZERO, color)
-	package_part(cargo, Vector3(0.13, 0.015, 0.69), Vector3(0, 0.222, 0), Color("#fff0d3"))
-	package_part(cargo, Vector3(0.59, 0.015, 0.69), Vector3(0, 0.174, 0), color.darkened(0.1))
+	cargo.position = Vector3(-0.31 if slot % 2 == 0 else 0.31, 0.70, -1.68 if slot < 2 else -2.20)
+	var color := TREAT_BOX if index % 2 == 0 else BONE_BOX
+	package_part(cargo, Vector3(0.54, 0.42, 0.48), Vector3.ZERO, color)
+	package_part(cargo, Vector3(0.12, 0.015, 0.49), Vector3(0, 0.217, 0), Color("#fff0d3"))
+	package_part(cargo, Vector3(0.55, 0.015, 0.49), Vector3(0, 0.175, 0), color.darkened(0.1))
 	var sticker := Sprite3D.new()
-	sticker.texture = shelf.CRATE_ICONS[index]
+	sticker.texture = shelf.product_thumbnail(index)
 	sticker.pixel_size = 0.0022
 	sticker.rotation.x = -PI * 0.5
 	sticker.position = Vector3(0, 0.234, 0.12)
 	cargo.add_child(sticker)
 	var label := Label3D.new()
-	label.text = "%s\n×%d" % [shelf.PRODUCT_NAMES[index], units]
+	label.text = "%s\n×%d" % [product_name, units]
 	label.position.y = 0.36
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.modulate = Color("#fff3dd")

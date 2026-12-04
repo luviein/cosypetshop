@@ -4,7 +4,10 @@ const HIGH_PRICE_PERCENT = 120
 const PILOT = [
 	{
 		"name": "Mina Lim",
+		"id": "mina_lim",
+		"age_category": "adult",
 		"model": preload("res://assets/characters/shoppers/mina_lim.glb"),
+		"shopping_pet": preload("res://assets/characters/puppy_apricot.glb"),
 		"budget_cents": 650,
 		"maximum_markup": 20,
 		"premium_buy_chance": 0,
@@ -13,7 +16,10 @@ const PILOT = [
 	},
 	{
 		"name": "Omar Aziz",
+		"id": "omar_aziz",
+		"age_category": "adult",
 		"model": preload("res://assets/characters/shoppers/omar_aziz.glb"),
+		"shopping_pet": preload("res://assets/characters/puppy_cocoa.glb"),
 		"budget_cents": 2250,
 		"maximum_markup": 37,
 		"premium_buy_chance": 52,
@@ -22,6 +28,8 @@ const PILOT = [
 	},
 	{
 		"name": "Irene Dubois",
+		"id": "irene_dubois",
+		"age_category": "elderly",
 		"model": preload("res://assets/characters/shoppers/irene_dubois.glb"),
 		"budget_cents": 3400,
 		"maximum_markup": 60,

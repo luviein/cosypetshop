@@ -3,6 +3,22 @@
 [ext_resource type="Script" path="res://retail_shopper.gd" id="1_shopper"]
 [ext_resource type="PackedScene" path="res://assets/retail/market_basket.glb" id="2_basket"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_reach"]
+resource_local_to_scene = true
+viewport_path = NodePath("ReachBubble/BubbleArt")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_reach"]
+bg_color = Color(0.976, 0.941, 0.875, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.545, 0.408, 0.325, 1)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_left = 17
+corner_radius_bottom_right = 17
+
 [node name="RetailShopper" type="Node3D" groups=["shop_walkers"]]
 visible = false
 script = ExtResource("1_shopper")
@@ -16,6 +32,33 @@ font_size = 48
 pixel_size = 0.003
 outline_size = 11
 outline_modulate = Color(0.28, 0.21, 0.30, 1)
+
+[node name="ReachBubble" type="Sprite3D" parent="."]
+visible = false
+position = Vector3(0, 1.63, 0)
+pixel_size = 0.005
+billboard = 1
+no_depth_test = true
+texture = SubResource("ViewportTexture_reach")
+
+[node name="BubbleArt" type="SubViewport" parent="ReachBubble"]
+transparent_bg = true
+disable_3d = true
+size = Vector2i(224, 57)
+
+[node name="Tail" type="Polygon2D" parent="ReachBubble/BubbleArt"]
+color = Color(0.545, 0.408, 0.325, 1)
+polygon = PackedVector2Array(101, 43, 122, 43, 110, 56)
+
+[node name="Message" type="Label" parent="ReachBubble/BubbleArt"]
+offset_right = 224.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.365, 0.314, 0.275, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_reach")
+text = "I can't reach the shelf!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Basket" type="Node3D" parent="."]
 position = Vector3(0.34, 0.45, 0.22)

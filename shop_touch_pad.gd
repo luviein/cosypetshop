@@ -40,7 +40,7 @@ func _draw() -> void:
 	if finger == -1:
 		return
 	var center := origin - global_position
-	draw_circle(center, 48.0, Color(0.97, 0.91, 0.98, 0.74), true, -1, true)
-	draw_circle(center, 48.0, Color(0.52, 0.40, 0.60, 0.70), false, 2.0, true)
-	draw_circle(center + direction * 26.0, 20.0, Color(0.64, 0.48, 0.73, 0.87), true, -1, true)
-	draw_circle(center + direction * 26.0, 20.0, Color(0.45, 0.34, 0.53, 0.82), false, 1.7, true)
+	draw_circle(center, 48.0, Color("#e2cdb1bd"), true, -1, true)
+	draw_circle(center, 48.0, Color("#8b6853b3"), false, 2.0, true)
+	draw_circle(center + direction * 26.0, 20.0, Color("#8e9b7dde"), true, -1, true)
+	draw_circle(center + direction * 26.0, 20.0, Color("#5d5046d1"), false, 1.7, true)

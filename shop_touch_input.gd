@@ -33,6 +33,9 @@ func _input(event: InputEvent) -> void:
 		else:
 			interaction_finger = -1
 			pointer = event.position
+			if event.canceled:
+				$"../CheckoutPayment".cancel_card_drag()
+				$"../CheckoutPayment".cancel_membership_drag()
 			if gesture == Gesture.TAP and not event.canceled:
 				push_touch_button(true)
 				push_touch_button(false)

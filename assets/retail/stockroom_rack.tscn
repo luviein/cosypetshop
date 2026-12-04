@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/retail/cozy_stockroom_rack.glb" id="1_rack"]
+
+[node name="StockroomRack" type="Node3D" groups=["stockroom_racks"]]
+
+[node name="Woodwork" parent="." instance=ExtResource("1_rack")]
+
+[node name="Sign" type="Label3D" parent="."]
+position = Vector3(0.293, 1.497, 0)
+rotation = Vector3(0, 1.5707963, 0)
+modulate = Color(0.32, 0.24, 0.19, 1)
+text = "STOCKROOM"
+pixel_size = 0.00165
+font_size = 48
+outline_size = 0
+
+[node name="BottomLeft" type="Marker3D" parent="."]
+position = Vector3(0, 0.202, 0.254)
+
+[node name="BottomRight" type="Marker3D" parent="."]
+position = Vector3(0, 0.202, -0.254)
+
+[node name="MiddleLeft" type="Marker3D" parent="."]
+position = Vector3(-0.016, 0.565, 0.254)
+
+[node name="MiddleRight" type="Marker3D" parent="."]
+position = Vector3(-0.016, 0.565, -0.254)
+
+[node name="TopLeft" type="Marker3D" parent="."]
+position = Vector3(-0.034, 0.928, 0.254)
+
+[node name="TopRight" type="Marker3D" parent="."]
+position = Vector3(-0.034, 0.928, -0.254)

@@ -52,7 +52,7 @@ func enter_key(key: String) -> void:
 			entry = ("0" if entry.is_empty() else entry) + "."
 	elif replace_on_input or entry == "0":
 		entry = key
-	elif entry.length() < 6 and entry.get_slice(".", 1).length() < 2:
+	elif entry.length() < 6 and (not entry.contains(".") or entry.get_slice(".", 1).length() < 2):
 		entry += key
 	replace_on_input = false
 	update_display()
@@ -79,7 +79,11 @@ func update_display() -> void:
 
 
 func entered_price_cents() -> int:
-	return entry.get_slice(".", 0).to_int() * 100 + entry.get_slice(".", 1).rpad(2, "0").to_int()
+	var parts := entry.split(".", true, 1)
+	var cents := parts[0].to_int() * 100
+	if parts.size() == 2:
+		cents += parts[1].rpad(2, "0").to_int()
+	return cents
 
 
 func save_price() -> void:

@@ -1,31 +1,41 @@
 [gd_scene format=3]
 
-[sub_resource type="BoxMesh" id="BodyMesh"]
-size = Vector3(0.47, 0.13, 0.39)
+[ext_resource type="Script" path="res://assets/retail/stock_crate.gd" id="1_crate"]
+[ext_resource type="PackedScene" path="res://assets/retail/wooden_stock_crate.glb" id="2_wooden_crate"]
 
-[sub_resource type="BoxMesh" id="LidMesh"]
-size = Vector3(0.49, 0.041, 0.41)
+[sub_resource type="StandardMaterial3D" id="CreamCounter"]
+albedo_color = Color(0.886275, 0.803922, 0.694118, 1)
+roughness = 0.8
 
-[sub_resource type="StandardMaterial3D" id="VanillaLid"]
-albedo_color = Color(0.96, 0.86, 0.72, 1)
+[sub_resource type="CylinderMesh" id="CounterMesh"]
+material = SubResource("CreamCounter")
+top_radius = 0.059
+bottom_radius = 0.063
+height = 0.017
+radial_segments = 32
+rings = 1
 
-[node name="StockCrate" type="MeshInstance3D"]
-mesh = SubResource("BodyMesh")
+[node name="StockCrate" type="Node3D"]
+script = ExtResource("1_crate")
 
-[node name="Lid" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.081, 0)
-mesh = SubResource("LidMesh")
-material_override = SubResource("VanillaLid")
+[node name="WoodenCrate" parent="." instance=ExtResource("2_wooden_crate")]
 
-[node name="ProductIcon" type="Sprite3D" parent="Lid"]
-position = Vector3(-0.105, 0.022, 0)
-rotation = Vector3(-1.5707963, 0, 0)
-pixel_size = 0.00365
+[node name="Lid" type="Node3D" parent="."]
+position = Vector3(0, 0.139, 0)
 
-[node name="Amount" type="Label3D" parent="Lid"]
-position = Vector3(0.111, 0.022, 0)
-rotation = Vector3(-1.5707963, 0, 0)
-modulate = Color(0.28, 0.21, 0.32, 1)
-pixel_size = 0.004
-font_size = 54
+[node name="Product" type="MeshInstance3D" parent="Lid"]
+
+[node name="Quantity" type="Node3D" parent="Lid"]
+position = Vector3(0.101, 0.027, -0.086)
+rotation = Vector3(0, 0, -0.36)
+
+[node name="Counter" type="MeshInstance3D" parent="Lid/Quantity"]
+mesh = SubResource("CounterMesh")
+
+[node name="Amount" type="Label3D" parent="Lid/Quantity"]
+position = Vector3(0, 0.010, 0)
+rotation = Vector3(-1.5707963, 1.5707963, 0)
+modulate = Color(0.28, 0.22, 0.18, 1)
+pixel_size = 0.0022
+font_size = 51
 outline_size = 0
